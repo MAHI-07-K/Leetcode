@@ -4,22 +4,22 @@ class Solution:
         for i in prerequisites:
             frq[i[0]].append(i[1])
         # print(frq)
-        visited=set()
-        cur=set()
+        visited=list()
+        cur=list()
         for course in range(numCourses):
             if not dfs(course,frq,visited,cur):
                 return False
         return True
 
-def dfs(num:int,frq:defaultdict,visited:set,cur:set) -> bool:
+def dfs(num:int,frq:defaultdict,visited:list,cur:list) -> bool:
     
     if num in cur:
         return False
     if num in visited:
         return True
 
-    visited.add(num)
-    cur.add(num)
+    visited.append(num)
+    cur.append(num)
     nex=frq[num]
     # print(nex)
     for i in nex:
