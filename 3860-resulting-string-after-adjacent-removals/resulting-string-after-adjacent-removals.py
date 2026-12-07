@@ -1,10 +1,10 @@
 class Solution:
     def resultingString(self, s: str) -> str:
-        res=""
+        stack=[]
         for x in s: 
-            if res and abs(ord(x)-ord(res[-1]))%24==1:
+            if stack and abs(ord(x)-ord(stack[-1]))%24==1:
                 # print(abs(ord(x)-ord(res[-1])))
-                res=res[:len(res)-1]
+                stack.pop()
             else:
-                res+=x
-        return res
+                stack.append(x)
+        return "".join(stack)
