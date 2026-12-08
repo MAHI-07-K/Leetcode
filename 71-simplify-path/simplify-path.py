@@ -1,14 +1,13 @@
-class Solution:
-    def simplifyPath(self, path: str) -> str:
-        arr=path.split('/')
-        stack=[]
-        print(arr)
-        for x in arr:
-            if x!="":
-                if stack and '..'==x :
+class Solution(object):
+    def simplifyPath(self, path):
+        stack = []
+        directories = path.split("/")
+        for dir in directories:
+            if dir == "." or not dir:
+                continue
+            elif dir == "..":
+                if stack:
                     stack.pop()
-                elif '.'!=x and '..'!=x:
-                    stack.append(x)
-        if not stack:
-            return "/"
-        return "/"+"/".join(stack)
+            else:
+                stack.append(dir)
+        return "/" + "/".join(stack)
