@@ -1,6 +1,6 @@
 class Solution:
     def simplifyPath(self, path: str) -> str:
-        arr=list((map(str,path.split('/'))))
+        arr=path.split('/')
         stack=[]
         print(arr)
         for x in arr:
