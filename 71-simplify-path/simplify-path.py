@@ -4,11 +4,11 @@ class Solution:
         stack=[]
         print(arr)
         for x in arr:
-            if x :
+            if x!="":
                 if stack and '..'==x :
                     stack.pop()
                 elif '.'!=x and '..'!=x:
-                    stack.append('/'+x)
+                    stack.append(x)
         if not stack:
             return "/"
-        return "".join(stack)
+        return "/"+"/".join(stack)
