@@ -1,10 +1,12 @@
 class Solution:
     def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
+        m=len(matrix)
         r,c=0,len(matrix[0])-1
-        while r<len(matrix) and 0<=c:
-            if matrix[r][c] == target:
+        while r<m and 0<=c:
+            val=matrix[r][c]
+            if val == target:
                 return True
-            elif matrix[r][c]<target:
+            elif val<target:
                 r+=1
             else:
                 c-=1
