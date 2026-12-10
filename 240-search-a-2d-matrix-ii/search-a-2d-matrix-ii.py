@@ -1,14 +1,3 @@
 class Solution:
     def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
-        m=len(matrix)
-        r,c=0,len(matrix[0])-1
-        while r<m and 0<=c:
-            val=matrix[r][c]
-            if val == target:
-                return True
-            elif val<target:
-                r+=1
-            else:
-                c-=1
-        
-        return False
+        return any(target in row for row in matrix)
